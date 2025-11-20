@@ -1,0 +1,109 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local vu = game:GetService("VirtualUser")
+
+-- Activar el VirtualUser para prevenir AFK
+player.Idled:Connect(function()
+    -- Simular clic derecho del mouse
+    vu:CaptureController()
+    vu:ClickButton2(Vector2.new(0, 0))
+end)
+
+for i,v in pairs(game.Players.LocalPlayer.PlayerScripts:GetChildren()) do
+if string.find(v.Name,"Il") or string.find(v.Name,"lI") or string.find(v.Name,"II") or string.find(v.Name,"ll") then
+v:Destroy();
+end
+end
+
+local NewPart = Instance.new("Part")
+NewPart.Parent = workspace
+NewPart.Position = Vector3.new(55, -130, -1)
+NewPart.Size = Vector3.new(20, 2, 20)
+NewPart.Anchored = true
+
+while wait(1) do
+		if game.Players.LocalPlayer.PlayerGui.GameGui.NotificationBar.Notification.Text == "The crusher is descending" then
+		-- Referencias
+local TweenService = game:GetService("TweenService")
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+
+-- Configuración de Tween
+local tweenInfo = TweenInfo.new(
+    2, -- Duración en segundos de cada movimiento
+    Enum.EasingStyle.Linear, -- Estilo de interpolación
+    Enum.EasingDirection.Out
+)
+
+-- Posiciones objetivo
+local positions = {
+    Vector3.new(43, 204, -17),
+    Vector3.new(55, -127, -1)
+}
+
+-- Función para mover al jugador secuencialmente
+local function movePlayer()
+    for _, pos in ipairs(positions) do
+        local tween = TweenService:Create(humanoidRootPart, tweenInfo, {CFrame = CFrame.new(pos)})
+        tween:Play()
+        tween.Completed:Wait() -- Espera a que termine antes de ir al siguiente
+    end
+end
+
+-- Ejecutar movimiento
+movePlayer()
+
+		wait(5)
+		
+local player = game.Players.LocalPlayer
+
+-- Esperar a que el personaje exista
+local character = player.Character or player.CharacterAdded:Wait()
+local hrp = character:WaitForChild("HumanoidRootPart")
+
+local partsList = {}
+
+-- Recorrer todos los descendants
+for _, obj in ipairs(workspace:GetDescendants()) do
+    if obj:IsA("BasePart") and obj.Name == "Part" then
+        local directParent = obj.Parent
+        if directParent and directParent:IsA("Model") and directParent.Name == "Parts" then
+            if obj:FindFirstChild("TouchInterest") then
+                table.insert(partsList, obj)
+            end
+        end
+    end
+end
+
+-- Ordenar por altura (Y) del más alto al más bajo
+table.sort(partsList, function(a, b)
+    return a.Position.Y > b.Position.Y
+end)
+
+-- Crear lista zigzag: alto, bajo, segundo alto, segundo bajo...
+local zigzagList = {}
+local startIndex = 1
+local endIndex = #partsList
+while startIndex <= endIndex do
+    table.insert(zigzagList, partsList[startIndex])
+    startIndex = startIndex + 1
+    if startIndex <= endIndex then
+        table.insert(zigzagList, partsList[endIndex])
+        endIndex = endIndex - 1
+    end
+end
+
+-- Tocar los parts en orden zigzag
+for _, part in ipairs(zigzagList) do
+    if part and part:IsDescendantOf(workspace) then
+        print("Tocando Part:", part:GetFullName())
+
+        firetouchinterest(part, hrp, 0)
+        task.wait(0.1)
+        firetouchinterest(part, hrp, 1)
+        task.wait(1)
+    end
+	end
+end
+end
