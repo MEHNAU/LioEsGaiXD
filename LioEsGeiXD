@@ -102,7 +102,7 @@ for _, part in ipairs(zigzagList) do
         firetouchinterest(part, hrp, 0)
         task.wait(0.1)
         firetouchinterest(part, hrp, 1)
-        task.wait(0.7)
+        task.wait(1)
     end
 	end
 end
