@@ -100,9 +100,9 @@ for _, part in ipairs(zigzagList) do
         print("Tocando Part:", part:GetFullName())
 
         firetouchinterest(part, hrp, 0)
-        task.wait(0.05)
+        task.wait(0.2)
         firetouchinterest(part, hrp, 1)
-        task.wait(0.8)
+        task.wait(0.5)
     end
 	end
 end
